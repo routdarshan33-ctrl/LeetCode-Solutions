@@ -1,5 +1,6 @@
 class MinStack {
-    stack<pair<int, int>> st;
+    stack<long long int> st;
+    long long int minVal;
 public:
     MinStack() {
         
@@ -7,22 +8,34 @@ public:
     
     void push(int value) {
         if(st.empty()){
-            st.push({value, value});
-            return;
+            st.push(value);
+            minVal = value;
         }
-        st.push({value, min(value, st.top().second)});
+        else{
+            if(value < minVal){
+                st.push((2LL * value) - minVal);
+                minVal = value;
+            }
+            else{
+                st.push(value);
+            }
+        }
     }
     
     void pop() {
+        if(st.top() < minVal){
+            minVal = (2LL * minVal) - st.top();
+        }
         st.pop();
     }
     
     int top() {
-        return st.top().first;
+        if(st.top() < minVal) return minVal;
+        else return st.top();
     }
     
     int getMin() {
-        return st.top().second;
+        return minVal;
     }
 };
 
