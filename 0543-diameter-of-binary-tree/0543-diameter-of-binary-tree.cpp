@@ -20,7 +20,7 @@ public:
         return max(lefth, righth) + 1;
     }
     int diameterOfBinaryTree(TreeNode* root) {
-        int x = height(root);
+        height(root);
         return ans;
     }
 };
